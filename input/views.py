@@ -5,7 +5,8 @@ from .models import Task
 
 def addTask(request):
     task = request.POST['task']
-    Task.objects.create(task = task)
+    priority = request.POST.get('priority', 'Medium')
+    Task.objects.create(task = task, priority=priority)
     return redirect('home')
 
 def mark_as_done(request, pk):
@@ -24,14 +25,15 @@ def edit_task(request, pk):
     get_task = get_object_or_404(Task, pk=pk)
     if request.method == 'POST':
         updated_task = request.POST['task']
+        priority = request.POST.get('priority', 'Medium')
         get_task.task = updated_task
+        get_task.priority = priority
         get_task.save()
         return redirect('home')
     else:
-        data = {
-            'get_task' : get_task,
-        }
+        data = {'get_task': get_task}
         return render(request, 'edit_task.html', data)
+
     
 def delete_task(request, pk):
     task = get_object_or_404(Task, pk=pk)

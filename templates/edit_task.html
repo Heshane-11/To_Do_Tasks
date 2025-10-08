@@ -21,14 +21,20 @@
 <body>
     <div class="container">
         <h3 class = "pt-5 pb-5 text-center">TO-DO APP - Edit Task</h3>
-        <form action="{% url 'edit_task' get_task.pk %}" method = "POST" style = "width: 500px; margin: auto;">
-                    {% csrf_token %}
-                    <div class="form-group">
-                        <span style="display: flex;">
-                            <input type="text" name = "task" class="form-control" placeholder="update it..." value = "{{get_task.task}}">
-                            <button type = "submit" class="btn btn-primary" style="width: 200px;"><i class="fa fa-plus"></i> Update</button>
-                        </span>
-                    </div>
-                </form>
+        <form action="{% url 'edit_task' get_task.pk %}" method="POST" style="width: 500px; margin: auto;">
+    {% csrf_token %}
+    <div class="form-group">
+        <span style="display: flex; gap: 10px;">
+            <input type="text" name="task" class="form-control" value="{{ get_task.task }}">
+            <select name="priority" class="form-select" style="width: 150px;">
+                <option value="High" {% if get_task.priority == "High" %}selected{% endif %}>High</option>
+                <option value="Medium" {% if get_task.priority == "Medium" %}selected{% endif %}>Medium</option>
+                <option value="Low" {% if get_task.priority == "Low" %}selected{% endif %}>Low</option>
+            </select>
+            <button type="submit" class="btn btn-primary" style="width: 200px;"><i class="fa fa-plus"></i> Update</button>
+        </span>
+    </div>
+</form>
+
 </body>
 </html>

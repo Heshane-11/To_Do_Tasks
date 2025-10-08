@@ -20,7 +20,7 @@
 </head>
 <body>
     <div class="container">
-        <h3 class="pt-5 text-center">Django ToDo App</h3>
+        <h3 class="pt-5 text-center">To-Do App</h3>
         <div class="row">
             <h4>My Day</h4>
             <p class="text-muted">{% now "jS F Y" %}</p>
@@ -30,6 +30,16 @@
                 <div class="card m-1">
                     <div class="card-body">
                         {{t.task}}
+                        <span class="ms-2">
+                            {% if t.priority == 'High' %}
+                                <span class="badge bg-danger">{{ t.priority }}</span>
+                            {% elif t.priority == 'Medium' %}
+                                <span class="badge bg-warning text-dark">{{ t.priority }}</span>
+                            {% else %}
+                                <span class="badge bg-success">{{ t.priority }}</span>
+                            {% endif %}
+                        </span>
+
                         <span style="position: relative; float: right;">
                             <a href = "{% url 'mark_as_done' t.pk %}" class="btn btn-success"><i class="fa fa-check"></i> Mark as Done</a>
                             <a href = "{% url 'delete_task' t.pk %}" class="btn btn-danger"><i class="fa fa-trash"></i></a>
@@ -58,15 +68,23 @@
         <div class="row">
             <div class="col-md-6 col-lg-6 p-0" style="position: absolute; bottom: 50px;">
                 <!-- To Do Form -->
-                <form action="{% url 'addTask' %}" method = "POST">
-                    {% csrf_token %}
-                    <div class="form-group">
-                        <span style="display: flex;">
-                            <input type="text" name = "task" class="form-control" placeholder="Add a task">
-                            <button type = "submit" class="btn btn-primary" style="width: 200px;"><i class="fa fa-plus"></i> Add</button>
-                        </span>
-                    </div>
-                </form>
+                <form action="{% url 'addTask' %}" method="POST">
+    {% csrf_token %}
+    <div class="form-group">
+        <span style="display: flex; gap: 10px;">
+            <input type="text" name="task" class="form-control" placeholder="Add a task">
+            <select name="priority" class="form-select" style="width: 150px;">
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+            </select>
+            <button type="submit" class="btn btn-primary" style="width: 200px;">
+                <i class="fa fa-plus"></i> Add
+            </button>
+        </span>
+    </div>
+</form>
+
             </div>
         </div>
     </div>
