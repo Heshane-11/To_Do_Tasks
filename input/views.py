@@ -6,8 +6,17 @@ from .models import Task
 def addTask(request):
     task = request.POST['task']
     priority = request.POST.get('priority', 'Medium')
-    Task.objects.create(task = task, priority=priority)
+    deadline = request.POST.get('deadline')
+    description = request.POST.get('description', '')  # 👈 new line
+
+    Task.objects.create(
+        task=task,
+        priority=priority,
+        deadline=deadline,
+        description=description
+    )
     return redirect('home')
+
 
 def mark_as_done(request, pk):
     task = get_object_or_404(Task, pk = pk) # this function will fetch the data from database if it exits and if not then return error 404.
@@ -26,13 +35,20 @@ def edit_task(request, pk):
     if request.method == 'POST':
         updated_task = request.POST['task']
         priority = request.POST.get('priority', 'Medium')
+        deadline = request.POST.get('deadline')
+        description = request.POST.get('description', '')
+
         get_task.task = updated_task
         get_task.priority = priority
+        get_task.deadline = deadline
+        get_task.description = description
         get_task.save()
         return redirect('home')
     else:
         data = {'get_task': get_task}
         return render(request, 'edit_task.html', data)
+
+
 
     
 def delete_task(request, pk):

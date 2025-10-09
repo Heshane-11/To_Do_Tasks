@@ -1,3 +1,6 @@
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,10 +34,20 @@
                 <option value="Medium" {% if get_task.priority == "Medium" %}selected{% endif %}>Medium</option>
                 <option value="Low" {% if get_task.priority == "Low" %}selected{% endif %}>Low</option>
             </select>
-            <button type="submit" class="btn btn-primary" style="width: 200px;"><i class="fa fa-plus"></i> Update</button>
+            <input type="date" name="deadline" class="form-control" style="width: 180px;"
+                   value="{{ get_task.deadline|date:'Y-m-d' }}">
+            <button type="submit" class="btn btn-primary" style="width: 200px;">
+                <i class="fa fa-plus"></i> Update
+            </button>
         </span>
+
+        <!-- 👇 Textarea for editing notes -->
+        <textarea name="description" class="form-control mt-2" rows="3"
+                placeholder="Add notes (optional)...">{{ get_task.description }}</textarea>
     </div>
 </form>
+
+
 
 </body>
 </html>
